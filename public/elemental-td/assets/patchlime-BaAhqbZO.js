@@ -1,0 +1,1 @@
+import e,{n,r}from"./patchbay-DbNIYtJj.js";var t={...e,id:`patchlime`,name:`Patchbay Lime`,idea:`The same panel, with plugs in a colour that fire, water and lightning do not have.`,enemies:{...e.enemies,draw:r(n)}};export{t as default};

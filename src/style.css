@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "./ui-vue/icons.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The token names of Nuxt UI, which the components are written in */
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --text-color-default: var(--ui-text);
+  --text-color-muted: var(--ui-text-muted);
+  --text-color-toned: var(--ui-text-toned);
+  --text-color-dimmed: var(--ui-text-dimmed);
+  --text-color-highlighted: var(--ui-text-highlighted);
+  --text-color-inverted: var(--ui-text-inverted);
+  --background-color-default: var(--ui-bg);
+  --background-color-muted: var(--ui-bg-muted);
+  --background-color-elevated: var(--ui-bg-elevated);
+  --background-color-accented: var(--ui-bg-accented);
+  --background-color-inverted: var(--ui-bg-inverted);
+  --border-color-default: var(--ui-border);
+  --border-color-muted: var(--ui-border-muted);
+  --border-color-accented: var(--ui-border-accented);
+  --ring-color-default: var(--ui-border);
+  --ring-color-accented: var(--ui-border-accented);
+  --ring-color-inverted: var(--ui-bg-inverted);
+  --divide-color-default: var(--ui-border);
+  --outline-color-inverted: var(--ui-bg-inverted);
+  --color-primary: var(--ui-primary);
+  --color-info: var(--ui-info);
+  --color-success: var(--ui-success);
+  --color-warning: var(--ui-warning);
+  --color-error: var(--ui-error);
+}
+
+@layer theme {
+  :root {
+    color-scheme: light;
+    --ui-primary: var(--color-blue-500);
+    --ui-info: var(--color-blue-500);
+    --ui-success: var(--color-green-500);
+    --ui-warning: var(--color-yellow-500);
+    --ui-error: var(--color-red-500);
+    --ui-text: #0a0a0a;
+    --ui-text-highlighted: #000;
+    --ui-text-toned: var(--color-zinc-600);
+    --ui-text-muted: var(--color-zinc-500);
+    --ui-text-dimmed: var(--color-zinc-400);
+    --ui-text-inverted: #fff;
+    --ui-bg: #fff;
+    --ui-bg-muted: var(--color-zinc-50);
+    --ui-bg-elevated: var(--color-zinc-100);
+    --ui-bg-accented: var(--color-zinc-200);
+    --ui-bg-inverted: var(--color-zinc-900);
+    --ui-border: var(--color-zinc-200);
+    --ui-border-muted: var(--color-zinc-200);
+    --ui-border-accented: var(--color-zinc-300);
+    --stage: #fafafa;
+    --page: #fcfcfc;
+  }
+  .dark {
+    color-scheme: dark;
+    --ui-primary: var(--color-blue-400);
+    --ui-info: var(--color-blue-400);
+    --ui-success: var(--color-green-400);
+    --ui-warning: var(--color-yellow-400);
+    --ui-error: var(--color-red-400);
+    --ui-text: #ededed;
+    --ui-text-highlighted: #fff;
+    --ui-text-toned: var(--color-zinc-300);
+    --ui-text-muted: var(--color-zinc-400);
+    --ui-text-dimmed: var(--color-zinc-500);
+    --ui-text-inverted: var(--color-zinc-900);
+    --ui-bg: var(--color-zinc-900);
+    --ui-bg-muted: var(--color-zinc-800);
+    --ui-bg-elevated: var(--color-zinc-800);
+    --ui-bg-accented: var(--color-zinc-700);
+    --ui-bg-inverted: #fff;
+    --ui-border: var(--color-zinc-800);
+    --ui-border-muted: var(--color-zinc-700);
+    --ui-border-accented: var(--color-zinc-700);
+    --stage: #1f1f21;
+    --page: #121213;
+  }
+}
+
+@theme inline {
+  --background-color-stage: var(--stage);
+  --background-color-page: var(--page);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; background: var(--page); -webkit-text-size-adjust: 100%; }
+  body { color: var(--ui-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+/* A small piece of interface for an effect to happen to */
+@utility tile {
+  border-radius: 1rem;
+  background: var(--ui-bg);
+  box-shadow: 0 0 0 1px var(--ui-border), 0 10px 24px -12px rgb(0 0 0 / .18);
+  @variant dark { background: #161618; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 14px 30px -14px rgb(0 0 0 / .7); }
+}
+
+/* Endless keyframes in a preview that is out of view */
+[data-rest], [data-rest]::before, [data-rest]::after { animation-play-state: paused !important; }
+
+:root { --contour: #bcbcc3; }
+.dark { --contour: #4c4c54; }
+
+@layer components {
+  .wrap { max-width: 80rem; margin-inline: auto; padding: 6rem 1rem 0; scroll-margin-top: -2rem; }
+  .head { margin-bottom: 2.5rem; }
+  .title { max-width: 20ch; font-size: clamp(2.25rem, 5.4vw, 3.75rem); line-height: 1.08; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; color: var(--ui-text-highlighted); }
+  .lead { max-width: 36rem; margin-top: 1rem; font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; color: var(--ui-text-muted); }
+  .card { position: relative; overflow: hidden; border-radius: 1.25rem; background: var(--stage); }
+  /* The hairline lies over the preview, which would hide a ring on the card itself */
+  .card::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--ui-border); pointer-events: none; }
+  .nav { border-radius: .625rem; padding: .5rem .75rem; transition: background-color .15s, color .15s; }
+  .nav:hover { background: var(--ui-bg-elevated); color: var(--ui-text-highlighted); }
+  .btn { display: flex; align-items: center; gap: .5rem; width: fit-content; min-height: 2.75rem; padding: 0 1.125rem; border-radius: .75rem; font-size: .9375rem; font-weight: 500; cursor: pointer; transition: background-color .15s, scale .15s; }
+  .btn:active { scale: .98; }
+  .solid { background: var(--ui-bg-inverted); color: var(--ui-text-inverted); }
+  .solid:hover { background: color-mix(in oklab, var(--ui-bg-inverted), var(--ui-bg) 14%); }
+  .soft { background: var(--ui-bg); color: var(--ui-text-highlighted); box-shadow: 0 0 0 1px var(--ui-border-accented); }
+  .soft:hover { background: var(--ui-bg-elevated); }
+  :is(a, button):focus-visible { outline: 2px solid var(--ui-bg-inverted); outline-offset: 2px; }
+  @media (min-width: 40rem) { .wrap { padding: 9rem 1.5rem 0; } .head { margin-bottom: 3.5rem; } }
+}
+
+/* The map runs out before the page starts */
+.hero > canvas { mask-image: linear-gradient(#000 60%, transparent 98%); }
+/* The hidden copy of the text wraps like the visible one, or the map keeps clear of it as one endless line */
+.hero .trv { position: relative; }
+.hero .trv-sr { inset: 0; width: auto; height: auto; margin: 0; white-space: normal; }
+
+/* Follows the paragraph above it, which arrives word by word */
+.bio { animation: bio .8s .75s cubic-bezier(.2, .7, .2, 1) both; }
+.bio p a { color: var(--ui-text-highlighted); font-weight: 500; text-decoration: underline; text-decoration-color: var(--ui-text-dimmed); text-underline-offset: 4px; }
+.bio p a:hover { text-decoration-color: currentColor; }
+@keyframes bio { from { opacity: 0; translate: 0 .5rem; } }
+@media (prefers-reduced-motion: reduce) { .bio { animation: none; } }
+/* On a phone the text has no margin for the lines on its left */
+@media (max-width: 40rem) { .hero > canvas { mask-image: linear-gradient(#000 60%, transparent 98%), linear-gradient(90deg, transparent 15%, #000 45%); mask-composite: intersect; } }
+.floor { margin-top: 9rem; }

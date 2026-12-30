@@ -1,93 +1,28 @@
-<html lang="en-US">
-<head>
-    <meta charset="utf-8">
-    <title>Functional Design</title>
-    <meta name=viewport content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/x-icon" href="media/favicon.png">
-    <noscript>You need javascript to load this page properly.</noscript>
-    <!--fonts-->
-    <link rel="stylesheet" type="text/css" href="css/fonts.css">
-    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-oi8o31xSQq8S0RpBcb4FaLB8LJi9AT8oIdmS1QldR8Ui7KUQjNAnDlJjp55Ba8FG" crossorigin="anonymous">
-    <!--style-->
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <!--js-->
-    <script defer type="text/javascript" src='js/main.js'></script>
-</head>
-<body>
-    <header>
-        <h1>Functional <span>Design</span></h1>
-        <h6>by Niels van Rijn</h6>
-    </header>
-    <section class="snippets">
-        <span>snippets</span>
-        <div>
-            <div class="item">
-                <a href="snippets/SVGanimation/index.html">
-                    <h4>SVG Animation</h4>
-                    <div class="img" style="background-image: url('snippets/SVGanimation/thumb.png');"></div>
-                </a>
-            </div>
-            <div class="item">
-                <h4>mountain</h4>
-                <div class="img"></div>
-            </div>
-            <div class="item">
-                <h4>mountain</h4>
-                <div class="img"></div>
-            </div>
-            <div class="item">
-                <h4>mountain</h4>
-                <div class="img"></div>
-            </div>
-        </div>
-    </section>
-    <section class="desktop">
-        <span>desktop</span>
-        <div>
-            <div class="item">
-                <h4>mountain</h4>
-                <div class="img"></div>
-            </div>
-            <div class="item">
-                <h4>mountain</h4>
-                <div class="img"></div>
-            </div>
-            <div class="item">
-                <h4>mountain</h4>
-                <div class="img"></div>
-            </div>
-        </div>
-    </section>
-    <footer>
-        <div>
-            <ul>
-                <li>Social</li>
-                <li><a href="">Instagram</a></li>
-                <li><a href="">Facebook</a></li>
-                <li><a href="">Dribbble</a></li>
-                <li><a href="">Youtube</a></li>
-            </ul>
-            <ul>
-                <li>Other work</li>
-                <li><a href="">ViaTim</a></li>
-                <li><a href="">Portfolio</a></li>
-                <li><a href="">HRO</a></li>
-                <li><a href="">Automation</a></li>
-            </ul>
-            <ul>
-                <li>Sources</li>
-                <li><a href="">Medium</a></li>
-                <li><a href="">Inspiration</a></li>
-                <li><a href="">Music</a></li>
-                <li><a href="">Books</a></li>
-            </ul>
-        </div>
-    </footer>
-    <footer>
-        <div>
-            <span>Design & Development: <b>Niels van Rijn</b></span>
-            <span>I don't feel so good Mr. Stark 😧</span>
-        </div>
-    </footer>
-</body>
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Niels van Rijn</title>
+    <meta name="description" content="Vue components, canvas effects, two browser games and live lock screens by Niels van Rijn." />
+    <meta name="theme-color" content="#121213" />
+    <meta property="og:title" content="Niels van Rijn" />
+    <meta property="og:description" content="Vue components, canvas effects, two browser games and live lock screens." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nielsvanrijn.github.io/" />
+    <meta property="og:image" content="https://nielsvanrijn.github.io/media/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      try {
+        const kept = localStorage.getItem('theme')
+        document.documentElement.classList.toggle('dark', kept ? kept === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches)
+      } catch {}
+    </script>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript><p>Niels van Rijn: <a href="ui-vue/">ui-vue</a>, <a href="elemental-td/">Elemental TD</a>, <a href="power-operator/">Power Operator</a>, <a href="iOS-wallpapers/">Live Lock Screens</a>.</p></noscript>
+  </body>
 </html>
